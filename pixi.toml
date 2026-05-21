@@ -1,0 +1,15 @@
+[workspace]
+authors = ["Adam Kruger <adam@revelry-inc.com>", "Light of Baldr LLC"]
+channels = ["https://conda.modular.com/max-nightly", "conda-forge"]
+name = "mojo-gpuq"
+description = "A tiny pure-Mojo queue server that keeps its data in GPU memory. Like RQ, but the queue lives on HBM instead of in Redis. TCP front-end, single-GPU back-end, ~3 TB/s throughput potential on Blackwell-class hardware."
+platforms = ["linux-aarch64", "linux-64"]
+version = "0.0.1"
+license = "Apache-2.0"
+
+[tasks]
+build = "mojo build src/server.mojo -o build/gpuq-server"
+
+[dependencies]
+mojo = ">=1.0.0b1"
+max = ">=26.2"
